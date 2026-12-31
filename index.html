@@ -1,14 +1,15 @@
- 
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BK4SINO | Entertainment Platform</title>
+<title>BK4SINO | BK4 Company</title>
 
 <style>
 * {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -19,70 +20,137 @@ body {
 }
 
 header {
-  padding: 35px 20px;
   text-align: center;
-  background: linear-gradient(135deg, #080808, #252015);
-  border-bottom: 2px solid #c9a43b;
+  padding: 30px 15px;
+  background: linear-gradient(135deg,#080808,#29200c);
+  border-bottom: 2px solid #d6aa42;
 }
 
 .logo {
-  width: 180px;
-  max-width: 75%;
+  width: 220px;
+  max-width: 80%;
   height: auto;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-h1 {
+header h1 {
   color: #f5c451;
-  font-size: 34px;
   letter-spacing: 4px;
-  margin: 10px 0;
+  margin: 8px;
 }
 
 header p {
-  color: #d8c58c;
+  color: #d9c18b;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 17px 10px;
+  background: #151515;
+  border-bottom: 1px solid #80652b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: #f5c451;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: white;
 }
 
 main {
-  max-width: 750px;
+  max-width: 850px;
   margin: auto;
-  padding: 35px 20px;
+  padding: 35px 18px;
+}
+
+.hero {
   text-align: center;
+  padding: 65px 10px;
 }
 
 h2 {
   color: #f5c451;
+  font-size: 28px;
 }
 
-section {
-  padding: 25px 15px;
-  margin: 20px 0;
-  background: #171717;
-  border: 1px solid #806622;
-  border-radius: 12px;
+.hero h2 {
+  font-size: 34px;
 }
 
-section p {
-  color: #dddddd;
+.hero p {
+  color: #ddd;
+  font-size: 18px;
   line-height: 1.7;
 }
 
-footer {
-  padding: 25px 15px;
+section {
+  background: #171717;
+  border: 1px solid #80652b;
+  border-radius: 15px;
+  padding: 35px 22px;
+  margin: 25px 0;
   text-align: center;
-  background: #0b0b0b;
-  border-top: 1px solid #806622;
-  color: #bdbdbd;
-  font-size: 13px;
 }
 
-@media (max-width: 480px) {
-  h1 {
+section p {
+  color: #ccc;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.gold {
+  color: #f5c451;
+  font-weight: bold;
+}
+
+.contact-button {
+  display: inline-block;
+  background: #168b4b;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px;
+}
+
+.chat-button {
+  display: inline-block;
+  background: #d5a832;
+  color: #111;
+  padding: 14px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #111;
+  border-top: 1px solid #80652b;
+  color: #aaa;
+  line-height: 1.8;
+}
+
+@media(max-width:480px) {
+  .hero h2 {
     font-size: 27px;
   }
-
-  main {
-    padding: 25px 15px;
+  nav {
+    gap: 17px;
   }
 }
 </style>
@@ -90,70 +158,82 @@ footer {
 
 <body>
 
-<header>
-  <img
-    src="file_0000000052549211a9cb63bb68b2d933.png"
-    alt="BK4SINO Logo"
-    class="logo"
-  >
+<header id="home">
 
-  <h1>BK4SINO</h1>
-  <p>Entertainment Platform</p>
+<img src="file_0000000052549211a9cb63bb68b2d933.png"
+alt="BK4SINO Logo" class="logo">
+
+<h1>BK4 COMPANY</h1>
+<p>DRIVEN BY DREAM</p>
+
 </header>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
 
 <main>
 
-  <h2>Selamat Datang ke BK4SINO</h2>
-  <p>Dream place game for people.</p>
+<div class="hero">
+<h2>Welcome to BK4SINO</h2>
+<p>
+Driven by Dream.<br>
+Bermula secara kecil-kecilan,<br>
+membina impian menjadi kenyataan.
+</p>
+</div>
 
-  <section>
-    <h2>Tentang BK4SINO</h2>
-    <p>
-      BK4SINO merupakan platform hiburan
-      dengan reka bentuk moden, ringkas
-      dan maklumat yang mudah dicari.
-    </p>
-  </section>
+<section id="about">
+<h2>ABOUT BK4 COMPANY</h2>
 
-  <section>
-    <h2>Hubungi Kami</h2>
-    <p>
-      Maklumat hubungan rasmi akan
-      dikemas kini di sini.
-    </p>
-  </section>
+<p>
+BK4 Company merupakan sebuah usaha yang bermula
+daripada impian kecil dengan matlamat membina
+sesuatu yang lebih besar pada masa hadapan.
+</p>
+
+<p>
+Kami percaya bahawa setiap perjalanan kejayaan
+bermula dengan keberanian untuk mencuba,
+kesungguhan untuk belajar dan semangat untuk
+terus berkembang.
+</p>
+
+<p class="gold">Small Beginning. Big Dreams.</p>
+</section>
+
+<section id="contact">
+<h2>CONTACT US</h2>
+
+<p>
+Ada pertanyaan atau ingin berhubung dengan
+BK4 Company? Kami sedia menerima mesej anda.
+</p>
+
+<a class="contact-button"
+href="https://wa.me/60199223630"
+target="_blank" rel="noopener">
+WhatsApp Kami
+</a>
+
+<a class="chat-button"
+href="https://wa.me/60199223630?text=Assalamualaikum%20BK4%20Company%2C%20saya%20ingin%20bertanya."
+target="_blank" rel="noopener">
+Live Chat
+</a>
+
+<p>Customer Support | BK4 Company</p>
+</section>
 
 </main>
 
 <footer>
-  <p>Hiburan untuk orang dewasa sahaja.</p>
-  <p>Bermain secara bertanggungjawab.</p>
-  <p>© 2026 BK4SINO. All Rights Reserved.</p>
+<p>BK4 COMPANY</p>
+<p>Driven by Dream.</p>
+<p>© 2026 BK4SINO. All Rights Reserved.</p>
 </footer>
-
- 
-<!-- WHATSAPP BK4SINO -->
-<a class="whatsapp-button"
-href="https://wa.me/60199223630?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20BK4SINO."
-target="_blank"
-rel="noopener">
-WhatsApp Kami
-</a>
-
-<style>
-.whatsapp-button {
-  position: fixed;
-  bottom: 22px;
-  left: 15px;
-  background: #168b4b;
-  color: white;
-  padding: 13px 19px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  z-index: 999;
-}
-</style>
 
 </body>
 </html>
