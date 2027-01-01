@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pelanggan</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    button {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>My Dashboard</h2>
+  <button id="logoutBtn">Logout</button>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Selamat Datang!</h2>
+    <p id="userEmail">Sedang memuatkan akaun...</p>
+  </div>
+
+  <div class="card">
+    <h3>Profil Pelanggan</h3>
+    <p>Status: <strong>Aktif</strong></p>
+    <p id="userId">ID: Memuatkan...</p>
+  </div>
+</main>
+
+<script type="module">
+  // Firebase authentication akan disambungkan di sini.
+</script>
+
+</body>
+</html>
