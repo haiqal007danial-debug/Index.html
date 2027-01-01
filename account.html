@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BK4SINO | Account</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090909;
+  color: white;
+  padding: 25px 15px;
+}
+
+.container {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 28px 22px;
+  background: #171717;
+  border: 1px solid #b99743;
+  border-radius: 18px;
+  text-align: center;
+}
+
+h1, h2 { color: #e8c45a; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #66552c;
+  border-radius: 8px;
+  background: #252525;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #d9b344;
+  color: #111;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.secondary {
+  background: #333;
+  color: white;
+}
+
+#message {
+  color: #e8c45a;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.hidden { display: none; }
+a { color: #e8c45a; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>BK4SINO</h1>
+  <p>Welcome to BK4 Company</p>
+
+  <div id="authBox">
+    <h2>Login</h2>
+
+    <input id="email" type="email"
+      placeholder="Email" autocomplete="email">
+
+    <input id="password" type="password"
+      placeholder="Password" autocomplete="current-password">
+
+    <button id="loginBtn">LOGIN</button>
+    <button id="registerBtn" class="secondary">
+      CREATE ACCOUNT
+    </button>
+  </div>
+
+  <div id="accountBox" class="hidden">
+    <h2>Welcome!</h2>
+    <p id="userEmail"></p>
+    <p>BK4SINO Demo Account</p>
+    <button id="logoutBtn">LOGOUT</button>
+  </div>
+
+  <p id="message"></p>
+  <p><a href="index.html">Back to Home</a></p>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCAt3uVSE4_lNKmkmKJZ1n0tcn9WrdGiTw",
+  authDomain: "bk4sino.firebaseapp.com",
+  projectId: "bk4sino",
+  storageBucket: "bk4sino.firebasestorage.app",
+  messagingSenderId: "15675614904",
+  appId: "1:15675614904:web:4856003aeb1204fb6fb64d",
+  measurementId: "G-7XF0D0EXP2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+document.getElementById("registerBtn")
+.addEventListener("click", async () => {
+  try {
+    if (password.value.length < 6) {
+      showMessage("Password mesti sekurang-kurangnya 6 aksara.");
+      return;
+    }
+
+    await createUserWithEmailAndPassword(
+      auth, email.value.trim(), password.value
+    );
+
+    showMessage("Akaun berjaya didaftarkan!");
+  } catch (error) {
+    showMessage(error.message);
+  }
+});
+
+document.getElementById("loginBtn")
+.addEventListener("click", async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, email.value.trim(), password.value
+    );
+
+    showMessage("Login berjaya!");
+  } catch (error) {
+    showMessage(error.message);
+  }
+});
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+  await signOut(auth);
+  showMessage("Anda sudah logout.");
+});
+
+onAuthStateChanged(auth, (user) => {
+  const authBox = document.getElementById("authBox");
+  const accountBox = document.getElementById("accountBox");
+
+  if (user) {
+    authBox.classList.add("hidden");
+    accountBox.classList.remove("hidden");
+    document.getElementById("userEmail").textContent =
+      "Email: " + user.email;
+  } else {
+    authBox.classList.remove("hidden");
+    accountBox.classList.add("hidden");
+  }
+});
+</script>
+
+</body>
+</html>
